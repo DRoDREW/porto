@@ -1,313 +1,99 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrew Anstendyk Takalamingan — Portfolio</title>
-  
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85' font-family='Georgia, serif' font-weight='bold' font-style='italic' fill='%23E2DED4'>A</text></svg>">  
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Geist+Mono:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>Andrew Takalamingan Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
+<canvas id="grid" aria-hidden="true"></canvas>
+<div id="splash"><canvas id="crack" aria-hidden="true"></canvas><div class="splash-ui"><div class="sign"><s style="--l:10px;--t:10px"></s><s style="--r:10px;--t:10px"></s><s style="--l:10px;--b:10px"></s><s style="--r:10px;--b:10px"></s><h2 id="stitle"><span>There's a wall in the way.</span><span>Smash it down!</span></h2><div class="meter" aria-hidden="true"><i style="--a:-5deg"></i><i style="--a:4deg"></i><i style="--a:-3deg"></i><i style="--a:6deg"></i><i style="--a:-6deg"></i></div><button class="btn" id="skip">Skip</button></div></div><div id="hammer" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M40 40l46 46" stroke="#7c3f3a" stroke-width="17" stroke-linecap="round"/><path d="M40 40l46 46" stroke="#f2c08f" stroke-width="9" stroke-linecap="round"/><g transform="rotate(-45 32 32)"><rect x="5" y="17" width="54" height="30" rx="7" fill="#cdd3e6" stroke="#4d4668" stroke-width="5"/><rect x="11" y="22" width="42" height="7" rx="3.500" fill="#fff"/></g></svg></div></div>
 
-  <div class="cal-tooltip" id="cal-tooltip"></div>
+<div id="cur" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div><div id="bar" aria-hidden="true"><div id="thumb"></div></div>
 
-  <div id="splash">
-    <div id="splash-magnet">
-      <div id="splash-magnet-inner"></div>
-    </div>
-    <h1 id="splash-name">Andrew.</h1>
+<button id="burger" class="burger glass" aria-label="Open menu" aria-expanded="false" aria-controls="dock"><i></i><i></i><i></i></button><div id="scrim"></div>
+<nav id="dock" class="dock glass" aria-label="Main"><a href="#home" aria-label="Home" style="--c:var(--sky)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 10v9.5h4.5V14h4v5.5h4.5V10"/></svg><span>Home</span></a><a href="#about" aria-label="About" style="--c:var(--pink)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.2 4-6 7.5-6s6.500 1.8 7.5 6"/></svg><span>About</span></a><a href="#certs" aria-label="Certificates" style="--c:var(--butter)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.8"/><path d="M8.5 14L7 21l5-2.6 5 2.6-1.5-7"/><path d="M9.7 9l1.6 1.6 3-3.2"/></svg><span>Certificates</span></a><a href="#exp" aria-label="Experience" style="--c:var(--mint)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="3.5"/><path d="M8.5 7.5V6a2 2 0 012-2h3a2 2 0 012 2v1.500M3 13h18"/></svg><span>Experience</span></a><a href="#work" aria-label="Projects" style="--c:var(--lilac)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M6.5 6h11M9 3.2h6"/></svg><span>Projects</span></a><a href="#contact" aria-label="Contact" style="--c:var(--peach)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13.500" rx="3.500"/><path d="M4 8l8 5.8L20 8"/></svg><span>Contact</span></a><i></i><button id="bgm" aria-pressed="true" aria-label="Music" style="--c:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/><path class="off" d="M3.500 3.500l17 17"/></svg><span>Music</span></button><button id="snd" aria-pressed="true" aria-label="Sound" style="--c:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="onw" d="M15.500 9a4.500 4.500 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg><span>Sound</span></button></nav>
+
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <h1><span class="in">Hi, I'm</span><span class="in hue">Andrew.</span></h1>
+  <p class="lead in">A Computer Science student building digital products with machine learning, AI, and full-stack engineering. From real problems to solutions people can use.</p>
+  <div class="actions in"><a class="btn solid mag" href="#work">Dive into projects</a><a class="btn glass mag" href="#contact">Let's talk</a><a class="btn glass mag" href="https://drive.google.com/file/d/1BzrkpYbzWy0QLfy836HxpF_keRvBuOrG/view?usp=sharing" target="_blank" rel="noopener">View resume</a></div>
+ </div>
+ <div id="stage">
+  <div id="rail" aria-hidden="true"><i></i><i></i></div><svg id="rope" aria-hidden="true"><path id="strap" fill="none" stroke="#a890f7" stroke-width="22" stroke-linecap="round"/><path id="stitch" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 8"/></svg>
+  <div id="card" tabindex="0" role="button" aria-label="Name card. Drag to swing, click to flip." data-cur="drag">
+   <div class="tilt"><div class="flip">
+    <div class="face"><div class="glare"></div><div class="hole"></div><div class="photo"><img src="assets/muka.jpeg" alt="Andrew Takalamingan" loading="lazy"></div><h3>Andrew Anstendyk Takalamingan</h3><small>Machine Learning &amp; Full-Stack Developer</small><footer><span>UNTAR</span><span>Computer Science</span></footer></div>
+    <div class="face b"><div class="glare"></div><h3>At a glance</h3><div class="row"><span>GPA</span><b>3.6 / 4.0</b></div><div class="row"><span>Studying since</span><b>2024</b></div><div class="row"><span>Focus</span><b>AI &amp; Full-Stack</b></div><div class="row"><span>GitHub</span><b>DRoDREW</b></div><small>Click again to flip back.</small></div>
+   </div></div>
   </div>
+  <div class="hint">Drag the card, or click to flip it</div>
+ </div>
+</section>
 
-  <header>
-    <a href="#" class="logo">Andrew</a>
-    <nav>
-      <a href="#about">Tentang</a>
-      <a href="#certifications">Sertifikasi</a>
-      <a href="#experience">Pengalaman</a>
-      <a href="#projects">Proyek</a>
-      <a href="#contact">Kontak</a>
-    </nav>
-    <a href="#contact" class="header-cta">Sapa Saya</a>
-  </header>
+<div class="ribbon" aria-hidden="true"><div id="r1"></div><div id="r2"></div></div>
 
-  <section id="hero">
-    <div class="hero-left">
-      <div class="hero-badge">Mahasiswa Teknik Informatika &nbsp;·&nbsp; Untar 2024</div>
+<section class="wrap pad" id="about">
+ <div class="head rv"><h2>Technology with a clear purpose</h2><p>I care about where technology, user behavior, and product innovation meet.</p></div>
+ <div class="bento">
+  <div class="tile glass t-story rv"><p>I am pursuing a Bachelor of Information Technology in Computer Science at Tarumanagara University, focusing on end-to-end machine learning pipelines, full-stack applications, and AI product experiments.</p><p>I enjoy the whole process: understanding users, researching, prototyping, and then building solutions with measurable impact.</p></div>
+  <div class="tile glass t-num rv"><button class="wheel" data-v="3.6" aria-label="3.6 GPA out of 4.0. Spin again"><div class="disc"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b></b></div><span>GPA out of 4.0</span></button><button class="wheel" data-v="13" aria-label="13 featured projects. Spin again"><div class="disc"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b></b></div><span>featured projects</span></button><button class="wheel" data-v="50" aria-label="50 sign words recognized. Spin again"><div class="disc"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b></b></div><span>sign words recognized</span></button><button class="wheel" data-v="3" aria-label="3 work experiences. Spin again"><div class="disc"><svg viewBox="-50 -50 100 100" aria-hidden="true"></svg><b></b></div><span>work experiences</span></button></div>
+  <div class="tile glass t-jar rv"><div class="jar-head"><h3>Skill box</h3><div class="acts"><button class="btn" id="boom">Explode</button></div></div><div id="jar"></div></div>
+ </div>
+</section>
 
-      <h1 class="hero-title">
-        <span class="word" style="animation-delay:2.2s">Halo,</span>
-        <span class="word" style="animation-delay:2.35s">&nbsp;saya</span>
-        <span class="word" style="animation-delay:2.5s">&nbsp;Andrew.</span>
-        <span class="line2">
-          <span class="word" style="animation-delay:2.65s">Saya&nbsp;</span><span class="word" style="animation-delay:2.75s">merancang&nbsp;</span><span class="word" style="animation-delay:2.85s">&amp;&nbsp;</span><span class="word" style="animation-delay:2.95s">membangun</span>
-          <br/>
-          <span class="word" style="animation-delay:3.05s">pengalaman&nbsp;</span><span class="word" style="animation-delay:3.15s">digital.</span>
-        </span>
-      </h1>
+<section class="wrap pad" id="do">
+ <div class="head rv"><h2>What I bring to a project</h2></div>
+ <div class="svc">
+  <article class="glass rv" style="--c:var(--lilac)"><div class="glare"></div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7l7.4.7M7 8.2l4 7.6M16.8 10.3L13 15.7"/></svg></div><h3>Machine learning</h3><p>Classifiers, vision models, and NLP pipelines, from clean data to a model people can actually use.</p></article>
+  <article class="glass rv" style="--c:var(--sky)"><div class="glare"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></div><h3>Full-stack products</h3><p>Next.js, TypeScript, Flutter, and databases shaped into dashboards, apps, and APIs.</p></article>
+  <article class="glass rv" style="--c:var(--pink)"><div class="glare"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5a2.1 2.1 0 013 0l.5.5a2.1 2.1 0 010 3L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg></div><h3>Design and storytelling</h3><p>Illustration, layout, and visual storytelling that make complex ideas easy to read.</p></article>
+ </div>
+</section>
+<section class="wrap pad" id="certs">
+ <div class="head rv"><h2>Certifications and learning</h2><p>Pinned to my board, one credential at a time.</p></div>
+ <div class="board"><div class="certs"><article class="cert glass rv" style="--c:var(--peach)"><div class="glare"></div><i class="clip"></i><div class="seal">CS</div><small>Harvard University, May 2026</small><h3>CS50's Introduction to AI</h3><p>Foundations of artificial intelligence and computational approaches to building AI systems.</p></article><article class="cert glass rv" style="--c:var(--butter)"><div class="glare"></div><i class="clip"></i><div class="seal">101</div><small>Claude, December 2026</small><h3>Claude 101</h3><p>An introduction to using Claude and what an AI assistant can do.</p></article><article class="cert glass rv" style="--c:var(--mint)"><div class="glare"></div><i class="clip"></i><div class="seal">AI</div><small>Claude, December 2026</small><h3>AI Fluency</h3><p>Understanding AI and using it effectively.</p></article><article class="cert glass rv" style="--c:var(--pink)"><div class="glare"></div><i class="clip"></i><div class="seal">RH</div><small>Red Hat · Sysadmin I v9.3</small><h3>Red Hat Certified System Administrator (RHCSA)</h3><p>Credential for modern Linux system administration: local storage management, basic network security, and administration automation on RHEL 9.</p></article><article class="cert glass rv" style="--c:var(--sky)"><div class="glare"></div><i class="clip"></i><div class="seal">RH</div><small>Red Hat · v8.2</small><h3>Red Hat System Administration I</h3><p>Hands-on command-line fundamentals and upkeep of core system architecture in a RHEL 8 environment.</p></article><article class="cert glass rv" style="--c:var(--lilac)"><div class="glare"></div><i class="clip"></i><div class="seal">DA</div><small>Foundations course</small><h3>Intro to Data Analytics</h3><p>A first look at the analytics workflow: collecting, cleaning, analyzing, and visualizing data to support decisions.</p></article></div><div class="tray"><i></i><i></i><i></i></div></div>
+</section>
 
-      <p class="hero-sub">
-        Sedang menempuh pendidikan di Universitas Tarumanagara. Bersemangat dalam mempelajari <em>software engineering</em>, <em>machine learning</em>, dan UI/UX Design.
-      </p>
+<section class="wrap pad" id="design-work">
+ <div class="head rv"><h2>More visual work</h2><p>A few interface and design previews from my projects.</p></div>
+ <div class="design-grid">
+  <a class="design-card glass rv" href="assets/baking_design.png" target="_blank" rel="noopener"><img src="assets/baking_design.png" alt="Mobile banking interface design" loading="lazy"><h3>Mobile banking interface</h3></a>
+  <a class="design-card glass rv" href="assets/backend.jpeg" target="_blank" rel="noopener"><img src="assets/backend.jpeg" alt="Campus dashboard interface" loading="lazy"><h3>Campus dashboard</h3></a>
+  <a class="design-card glass rv" href="assets/mie_yamin.jpeg" target="_blank" rel="noopener"><img src="assets/mie_yamin.jpeg" alt="Mie Yamin website design" loading="lazy"><h3>Mie Yamin website</h3></a>
+  <a class="design-card glass rv" href="assets/mie_yamin_design.png" target="_blank" rel="noopener"><img src="assets/mie_yamin_design.png" alt="Mie Yamin UI design screens" loading="lazy"><h3>Mie Yamin UI design</h3></a>
+ </div>
+</section>
 
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          Lihat Karya
-        </a>
-        <a href="https://github.com/DRoDREW" target="_blank" class="btn-secondary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          GitHub
-        </a>
-      </div>
-    </div>
+<section class="wrap pad" id="exp">
+ <div class="head rv"><h2>Professional experience</h2></div>
+ <div class="line"><i class="draw"></i>
+  <article class="job glass rv" style="--c:var(--lilac)"><time>Jul 2026 – present</time><div><h3>ETH JKT</h3><strong>Graphic Designer, Core Team, Part-time</strong><p>Turn complex Web3 and IT concepts into visuals anyone can understand, and refine strategy using engagement metrics.</p></div></article>
+  <article class="job glass rv" style="--c:var(--pink)"><time>Sep 2024 – Oct 2025</time><div><h3>Tribez</h3><strong>Graphic Designer, Intern</strong><p>Delivered product assets on tight deadlines with the IT and marketing teams, adapted to social trends and engagement data.</p></div></article>
+  <article class="job glass rv" style="--c:var(--peach)"><time>Dec 2022 – Apr 2023</time><div><h3>Telkom Indonesia</h3><strong>Database Administrator, Intern</strong><p>Monitored data ingestion and retrieval, ran routine data audits, and did capacity planning to protect database integrity and performance.</p></div></article>
+ </div>
+</section>
 
-    <div class="hero-photo-col">
-      <canvas id="magnet-bg" width="460" height="460"></canvas>
-      <div class="hero-photo-frame">
-        <img src="assets/muka.jpeg" alt="Andrew" />
-      </div>
-      <div class="photo-badge">
-        <strong>10+ Projects</strong>
-        Machine Learning • Design • Web
-      </div>
-    </div>
-  </section>
+<section id="work"><div class="pin" id="pin"><canvas id="space" aria-hidden="true"></canvas><div class="pin-title"><h2>Scroll to go deeper</h2></div><div class="dots" id="dots"></div></div></section>
 
-  <div id="velocity-section">
-    <div class="velocity-row" id="vel-row-1">
-      <div class="velocity-track" id="vel-track-1"></div>
-    </div>
-    <div class="velocity-row" id="vel-row-2">
-      <div class="velocity-track" id="vel-track-2"></div>
-    </div>
-  </div>
+<section class="wrap contact" id="contact">
+ <div class="panel glass rv"><h2>Let's make something <span class="hue">meaningful.</span></h2><p>Open to internships, collaborations, tech projects, and conversations about AI and product development.</p>
+  <div class="socials"><button class="soc" id="copy" aria-label="Copy email" title="Copy email" style="--c:var(--peach)"><svg class="mi" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13.5" rx="3.5"/><path d="M4 8l8 5.8L20 8"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><a class="soc" href="https://github.com/DRoDREW" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" style="--c:var(--lilac)"><svg viewBox="0 0 24 24" class="f"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a><a class="soc" href="https://www.linkedin.com/in/andrew-anstendyk-takalamingan-39111b358/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" style="--c:var(--sky)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 12.8c0-1.4 1-2.3 2.2-2.3S16.4 11.4 16.4 12.8V16"/></svg></a><a class="soc" href="https://www.figma.com/@2fde3234_de5c_4" target="_blank" rel="noopener" aria-label="Figma" title="Figma" style="--c:var(--mint)"><svg viewBox="0 0 24 24"><path d="M9 3h3v6H9a3 3 0 110-6zM12 3h3a3 3 0 110 6h-3zM9 9h3v6H9a3 3 0 110-6zM9 15h3v3a3 3 0 11-3-3z"/><circle cx="15" cy="12" r="3"/></svg></a><a class="soc" href="https://x.com/andyydrewss" target="_blank" rel="noopener" aria-label="X" title="X" style="--c:var(--butter)"><svg viewBox="0 0 24 24" class="f"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="soc" href="https://www.instagram.com/andydrewss" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="--c:var(--pink)"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a></div>
+  <div class="mail" id="mail">andrewgeorge0619@gmail.com</div>
+  <div class="extras"><a class="btn solid mag" href="https://drive.google.com/file/d/1BzrkpYbzWy0QLfy836HxpF_keRvBuOrG/view?usp=sharing" target="_blank" rel="noopener">View resume</a><a class="qr" href="https://www.behance.net/gallery/254383281/PORTOFOLIO" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="QR code to Andrew's design portfolio on Behance"><span>Scan for my design portfolio on Behance</span></a></div></div>
+</section>
+</main>
 
-  <section id="about">
-    <div class="about-label reveal">
-      Perjalanan<br/><span>Akademik.</span>
-    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script src="script.js"></script>
 
-    <div class="about-content">
-      <div class="stats-row reveal">
-        <div class="stat">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Proyek</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">4</div>
-          <div class="stat-label">Bahasa</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">2</div>
-          <div class="stat-label">Design Tools</div>
-        </div>
-      </div>
-
-      <p class="about-text reveal">
-        Sebagai mahasiswa <strong>Teknik Informatika</strong> di Universitas Tarumanagara, saya membangun pondasi yang kuat di bidang teknologi. Saya sangat tertarik pada bagaimana kode dapat memecahkan masalah dunia nyata.
-      </p>
-      <p class="about-text reveal reveal-delay-1">
-        Eksplorasi saya mencakup berbagai aspek mulai dari <strong>Front-end</strong> modern, arsitektur <strong>Back-end</strong>, hingga fundamental <strong>Machine Learning</strong> seperti Neural Networks. Saya juga aktif merancang antarmuka di Figma untuk memastikan pengalaman pengguna yang optimal.
-      </p>
-
-      <div class="skills-row reveal reveal-delay-2">
-        <span class="skill-chip">Python</span>
-        <span class="skill-chip">Java</span>
-        <span class="skill-chip">JavaScript</span>
-        <span class="skill-chip">HTML / CSS</span>
-        <span class="skill-chip">C++</span>
-        <span class="skill-chip">MongoDB</span>
-        <span class="skill-chip">Git & GitHub</span>
-        <span class="skill-chip">Figma</span>
-        <span class="skill-chip">Neural Networks</span>
-        <span class="skill-chip">REST API</span>
-      </div>
-
-      <div class="github-wrapper reveal reveal-delay-3">
-        <div class="github-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          <span class="github-user">@DRoDREW</span>
-          <span class="github-count" id="gh-count">Memuat...</span>
-        </div>
-        <div id="github-calendar">
-          <div class="cal-loading"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION SERTIFIKASI BARU -->
-  <section id="certifications">
-    <div class="cert-header reveal">
-      <h2>Sertifikasi & Kredensial.</h2>
-      <p>Validasi keahlian teknis dan pencapaian profesional.</p>
-    </div>
-    
-    <div class="cert-grid">
-      <div class="cert-card reveal">
-        <div class="cert-img-placeholder">
-          <!-- TODO: Ganti src dengan path file gambar sertifikat Anda -->
-          <img src="assets/cert-nasa.png" alt="NASA Open Science" onerror="this.style.display='none'" />
-          <span class="cert-fallback">Placeholder Sertifikat NASA</span>
-        </div>
-        <div class="cert-info">
-          <h3>NASA Open Science Certification</h3>
-          <p>Sertifikasi komprehensif prinsip sains terbuka, manajemen siklus hidup data ilmiah, dan alat kolaborasi riset.</p>
-        </div>
-      </div>
-
-      <div class="cert-card reveal reveal-delay-1">
-        <div class="cert-img-placeholder">
-          <!-- TODO: Ganti src dengan path file gambar sertifikat Anda -->
-          <img src="assets/cert-rhcsa9.png" alt="RHCSA v9.3" onerror="this.style.display='none'" />
-          <span class="cert-fallback">Placeholder Sertifikat RHCSA v9.3</span>
-        </div>
-        <div class="cert-info">
-          <h3>Red Hat Certified System Administrator (RHCSA) - Red Hat Sysadmin I v9.3</h3>
-          <p>Kredensial penguasaan sistem Linux modern, manajemen penyimpanan lokal, keamanan jaringan dasar, dan otomatisasi administrasi pada RHEL 9.</p>
-        </div>
-      </div>
-
-      <div class="cert-card reveal reveal-delay-2">
-        <div class="cert-img-placeholder">
-          <!-- TODO: Ganti src dengan path file gambar sertifikat Anda -->
-          <img src="assets/cert-rhcsa8.png" alt="Red Hat System Administration I v8.2" onerror="this.style.display='none'" />
-          <span class="cert-fallback">Placeholder Sertifikat RHCSA v8.2</span>
-        </div>
-        <div class="cert-info">
-          <h3>Red Hat System Administration I v8.2</h3>
-          <p>Penguasaan fundamental teknis command-line dan pemeliharaan arsitektur sistem dasar pada lingkungan RHEL 8.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="experience-header reveal">
-      <h2>Pengalaman.</h2>
-      <p>Peran yang membentuk perjalanan kreatif dan profesional saya.</p>
-    </div>
-
-    <div class="experience-list">
-      <article class="experience-item reveal">
-        <div class="experience-period">December 2022 - April 2023</div>
-        <div class="experience-marker" aria-hidden="true"></div>
-        <div class="experience-details">
-          <h3>Telkom Indonesia <span>(Intern)</span></h3>
-          <p>Admin</p>
-        </div>
-      </article>
-
-      <article class="experience-item reveal reveal-delay-1">
-        <div class="experience-period">September 2024 - October 2025</div>
-        <div class="experience-marker" aria-hidden="true"></div>
-        <div class="experience-details">
-          <h3>Tribez <span>(Intern)</span></h3>
-          <p>Graphic Designer</p>
-        </div>
-      </article>
-
-      <article class="experience-item reveal reveal-delay-2">
-        <div class="experience-period">July 2026 - Present</div>
-        <div class="experience-marker" aria-hidden="true"></div>
-        <div class="experience-details">
-          <h3>ETH Jakarta<span> (Core Team)</span></h3>
-          <p>Graphic Designer</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="projects-header reveal">
-      <h2>Proyek Pilihan.</h2>
-      <p>Karya akademik, eksplorasi pribadi, dan kolaborasi.</p>
-    </div>
-    <div class="scroll-hint">
-      <span>Scroll untuk menjelajahi</span>
-      <div class="scroll-hint-line"></div>
-    </div>
-    <div id="cards-container"></div>
-  </section>
-
-  <section id="contact">
-    <p class="contact-label reveal">Mari Berkolaborasi</p>
-    <h2 class="reveal">Punya<br/>Ide?</h2>
-    <p class="reveal">Terbuka untuk diskusi proyek, kerja kelompok, peluang magang, atau sekadar berbagi wawasan tentang teknologi.</p>
-    <a href="mailto:andrewgeorge0619@gmail.com" class="contact-btn reveal">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Sapa Andrew
-    </a>
-  </section>
-
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="footer-logo">Andrew.</a>
-        <p class="footer-tagline">Mahasiswa Teknik Informatika yang bersemangat membangun pengalaman digital yang bermakna — dari kode hingga desain.</p>
-        <div class="footer-social">
-          <a href="https://github.com/DRoDREW" target="_blank" title="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/andrew-anstendyk-takalamingan-39111b358/" target="_blank" title="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="https://www.figma.com/@2fde3234_de5c_4" target="_blank" title="Figma">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.392 4.49zm-.098-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.648 0 2.921-1.297 2.921-2.95s-1.335-3.088-3.019-3.088z"/></svg>
-          </a>
-          <a href="mailto:andrewgeorge0619@gmail.com" title="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>Navigasi</h4>
-        <ul>
-          <li><a href="#about">Tentang Saya</a></li>
-          <li><a href="#certifications">Sertifikasi</a></li>
-          <li><a href="#experience">Pengalaman</a></li>
-          <li><a href="#projects">Proyek Pilihan</a></li>
-          <li><a href="#contact">Kontak</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Proyek</h4>
-        <ul>
-          <li><a href="https://github.com/DRoDREW/klasifikasi-emosi" target="_blank">Klasifikasi Emosi</a></li>
-          <li><a href="https://github.com/DRoDREW/klasifikasi-batik" target="_blank">Klasifikasi Batik</a></li>
-          <li><a href="https://github.com/DRoDREW/self-driving-car-nn-java" target="_blank">Self-Driving Car NN</a></li>
-          <li><a href="https://github.com/ToastF/VaultBank" target="_blank">VaultBank</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Status</h4>
-        <p class="avail-text">Terbuka untuk proyek, magang, atau diskusi seputar teknologi &amp; desain.</p>
-        <ul style="margin-top:20px;">
-          <li><a href="mailto:andrewgeorge0619@gmail.com">andrewgeorge0619@gmail.com</a></li>
-          <li><a href="#">Jakarta, Indonesia</a></li>
-          <li><a href="https://www.linkedin.com/in/andrew-anstendyk-takalamingan-39111b358/" target="_blank">LinkedIn Profile</a></li>
-          <li><a href="https://www.figma.com/@2fde3234_de5c_4" target="_blank">Figma Portfolio</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Andrew Anstendyk Takalamingan. All rights reserved.</span>
-      <span class="footer-made">Dibuat dengan harapan tinggi.</span>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+</body></html>
